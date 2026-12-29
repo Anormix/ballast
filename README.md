@@ -11,7 +11,7 @@ _Ballast is the weight that keeps a ship steady._
 One extension that blocks Shorts, quietens the page and lets you decide what YouTube shows you.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-1d6a7a)
-![Firefox](https://img.shields.io/badge/Firefox-140%2B-1d6a7a)
+![Firefox](https://img.shields.io/badge/Firefox-142%2B-1d6a7a)
 ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-1d6a7a)
 ![License](https://img.shields.io/badge/license-GPL--3.0-1d6a7a)
 ![Data collected](https://img.shields.io/badge/data%20collected-none-1d6a7a)
@@ -63,7 +63,7 @@ Store listings are not available yet. Install from source:
 git clone https://github.com/Anormix/ballast.git
 ```
 
-**Firefox 140 or newer**
+**Firefox 142 or newer**
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Choose **Load Temporary Add-on**.
