@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Ballast",
+  "version": "1.0.0",
+  "description": "Block YouTube Shorts and hide other parts that keep you scrolling.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ballast@anormix",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/ballast-16.png",
+    "32": "icons/ballast-32.png",
+    "48": "icons/ballast-48.png",
+    "96": "icons/ballast-96.png",
+    "128": "icons/ballast-128.png"
+  },
+  "action": {
+    "default_title": "Ballast",
+    "default_icon": {
+      "16": "icons/ballast-16.png",
+      "32": "icons/ballast-32.png",
+      "48": "icons/ballast-48.png",
+      "96": "icons/ballast-96.png",
+      "128": "icons/ballast-128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "frames.js",
+        "content.js",
+        "timer.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

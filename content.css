@@ -1,0 +1,260 @@
+/* Frames are 4:3 with black bars; cropping to the 16:9 box removes them */
+img[data-ballast-frame] {
+  object-fit: cover !important;
+}
+
+/* Black and white. Fullscreen is drawn separately, so it needs its own rule. */
+html.ballast-bw,
+html.ballast-bw :fullscreen {
+  filter: grayscale(1) !important;
+}
+
+/* Videos per row on the home, subscriptions and channel grids. YouTube sets the
+   count as an inline variable, which !important overrides. */
+html.ballast-dense ytd-rich-grid-renderer,
+html.ballast-dense ytd-rich-grid-renderer :is(ytd-rich-grid-row, ytd-rich-item-renderer) {
+  --ytd-rich-grid-items-per-row: var(--ballast-per-row) !important;
+}
+/* Some layouts ignore the variable, so size the videos directly as well */
+html.ballast-dense ytd-rich-grid-renderer #contents > ytd-rich-item-renderer {
+  width: calc(100% / var(--ballast-per-row) - var(--ytd-rich-grid-item-margin, 16px) - 0.01px) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+html.ballast-previews ytd-video-preview,
+html.ballast-previews #video-preview,
+html.ballast-previews ytd-moving-thumbnail-renderer {
+  display: none !important;
+}
+
+/* The old YouTube font, over whatever newer one is being rolled out */
+html.ballast-classicFont body,
+html.ballast-classicFont body *:not(code, pre) {
+  font-family: Roboto, Arial, sans-serif !important;
+}
+
+/* Cleaner look: fewer extras, more room, flat buttons */
+html.ballast-clean #cinematics, /* the coloured glow around the player */
+html.ballast-clean #voice-search-button,
+html.ballast-clean #country-code,
+html.ballast-clean ytd-masthead ytd-button-renderer:has(button[aria-label="Create"]),
+html.ballast-clean ytd-feed-filter-chip-bar-renderer,
+html.ballast-clean ytd-search-header-renderer yt-chip-cloud-renderer,
+html.ballast-clean ytd-watch-metadata ytd-download-button-renderer,
+html.ballast-clean ytd-watch-metadata #flexible-item-buttons, /* Thanks, Clip... */
+html.ballast-clean ytd-watch-metadata #sponsor-button, /* Join */
+html.ballast-clean ytd-merch-shelf-renderer {
+  display: none !important;
+}
+html.ballast-clean ytd-rich-item-renderer {
+  margin-bottom: 40px !important;
+}
+html.ballast-clean ytd-watch-metadata .ytSpecButtonShapeNextTonal,
+html.ballast-clean ytd-watch-metadata #description {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.3) !important;
+}
+
+/* The coloured card that appears behind a video under the pointer */
+html.ballast-noHoverBg ytd-rich-item-renderer[rich-grid-hover-highlight] {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}
+/* The same glow on lists (recommended videos, search) and around the three dots.
+   Matched by element name as well, because the class names keep changing. */
+html.ballast-noHoverBg :is(ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-video-renderer)
+  :is(yt-touch-feedback-shape, yt-interaction, .ytSpecTouchFeedbackShapeHost, .yt-spec-touch-feedback-shape) {
+  display: none !important;
+}
+
+/* The tinted circle behind the three dots. The dots stay. */
+html.ballast-noHoverBg .ytLockupMetadataViewModelMenuButton::after {
+  background: none !important;
+}
+
+/* On hover YouTube also tints the title and channel text to match the thumbnail.
+   Unsetting its colour variables keeps the normal text colours. */
+html.ballast-noHoverBg :is(ytd-rich-item-renderer, ytd-rich-item-renderer *, yt-lockup-view-model, yt-lockup-view-model *) {
+  --yt-saturated-text-primary: initial !important;
+  --yt-saturated-text-secondary: initial !important;
+  --yt-saturated-additive-background: initial !important;
+  --yt-saturated-raised-background: initial !important;
+}
+
+/* Home feed (only the home page; subscriptions and search stay) */
+html.ballast-home ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* Shorts: shelves, sidebar links, channel tabs, and single results */
+.ballast-shorts-chip,
+ytd-reel-shelf-renderer,
+yt-tab-shape[tab-title="Shorts"],
+ytm-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has([is-shorts]),
+grid-shelf-view-model:has(a[href^="/shorts/"]),
+ytd-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"]),
+ytd-mini-guide-entry-renderer:has(a[aria-label="Shorts"], a[href^="/shorts"]),
+ytd-video-renderer:has(a[href^="/shorts/"]),
+ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+yt-lockup-view-model:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* Sidebar extras: the "More" group (Premium, Music, Kids, Gaming...) and the
+   footer links. Groups are matched by what they link to, so Subscriptions is
+   never caught. The section rule covers the older layout without "More". */
+html.ballast-extras ytd-guide-collapsible-section-entry-renderer:has(a[href*="youtubekids.com"], a[href="/gaming"]),
+html.ballast-extras ytd-mini-guide-entry-renderer:has(a[aria-label="More"]),
+html.ballast-extras ytd-guide-section-renderer:has(a[href*="youtubekids.com"], a[href="/gaming"]):not(:has(a[href="/"], a[href="/feed/subscriptions"])),
+html.ballast-extras ytd-guide-renderer #footer {
+  display: none !important;
+}
+
+/* The Subscriptions link and the list of subscribed channels under it */
+html.ballast-subscriptions ytd-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html.ballast-subscriptions ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+html.ballast-subscriptions ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/subscriptions"]),
+html.ballast-subscriptions ytd-guide-section-renderer:has(a[href="/feed/subscriptions"]):not(:has(a[href="/"])) {
+  display: none !important;
+}
+
+/* With recommendations hidden, drop the empty right column and centre the page,
+   unless a playlist, live chat or side panel (transcript, chapters) needs it. */
+html.ballast-related.ballast-center ytd-watch-flexy:not(:has(#secondary ytd-playlist-panel-renderer:not([hidden]), #secondary ytd-live-chat-frame, #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) #secondary {
+  display: none !important;
+}
+html.ballast-related.ballast-center ytd-watch-flexy #columns {
+  justify-content: center !important;
+}
+
+/* Cinema mode: the player fills the window and the text below spans the width */
+html.ballast-related.ballast-center ytd-watch-flexy[theater] #full-bleed-container {
+  height: calc(100vh - var(--ytd-masthead-height, 56px)) !important;
+  max-height: none !important;
+}
+html.ballast-related.ballast-center ytd-watch-flexy[theater] #primary {
+  max-width: none !important;
+}
+
+/* Recommended videos beside and below the player (playlists stay) */
+html.ballast-related ytd-watch-flexy #related {
+  display: none !important;
+}
+
+/* Parts of the video page, each on its own switch */
+html.ballast-title ytd-watch-metadata #title,
+html.ballast-title .ytp-title,
+html.ballast-channel ytd-watch-metadata #owner,
+html.ballast-actions ytd-watch-metadata #actions,
+html.ballast-description ytd-watch-metadata #description,
+html.ballast-endcards .ytp-ce-element {
+  display: none !important;
+}
+
+html.ballast-grayThumbs ytd-thumbnail img,
+html.ballast-grayThumbs yt-thumbnail-view-model img,
+html.ballast-grayThumbs img[data-ballast-frame],
+html.ballast-grayThumbs .ytp-videowall-still-image,
+html.ballast-grayThumbs .ytp-modern-videowall-still-image,
+html.ballast-grayAvatars #avatar img,
+html.ballast-grayAvatars #author-thumbnail img,
+html.ballast-grayAvatars #avatar-btn img,
+html.ballast-grayAvatars yt-avatar-shape img,
+html.ballast-grayAvatars ytd-guide-entry-renderer img {
+  filter: grayscale(1) !important;
+}
+
+/* End-of-video wall and the "Up next" countdown */
+html.ballast-endscreen .ytp-endscreen-content,
+html.ballast-endscreen .ytp-fullscreen-grid,
+html.ballast-endscreen .ytp-autonav-endscreen,
+html.ballast-endscreen .ytp-autonav-endscreen-countdown-overlay {
+  display: none !important;
+}
+
+html.ballast-comments ytd-comments#comments {
+  display: none !important;
+}
+
+html.ballast-chat ytd-watch-flexy #chat-container {
+  display: none !important;
+}
+
+html.ballast-notifications ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
+
+/* Keep the layout, just blank the pictures */
+html.ballast-thumbnails ytd-thumbnail img,
+html.ballast-thumbnails yt-thumbnail-view-model img {
+  visibility: hidden !important;
+}
+
+/* Numbers that invite comparison */
+html.ballast-hideViews .ytContentMetadataViewModelLeadingIcon,
+html.ballast-hideViews .ytContentMetadataViewModelLeadingIcon + span,
+html.ballast-hideViews .ytContentMetadataViewModelLeadingIcon + span + .ytContentMetadataViewModelDelimiter,
+html.ballast-hideViews .ballast-count-views,
+html.ballast-hideViews .ballast-count-views + .ytContentMetadataViewModelDelimiter,
+html.ballast-hideViews ytd-watch-info-text #view-count,
+html.ballast-hideViews ytd-watch-info-text #info > span:first-of-type:nth-last-of-type(3),
+html.ballast-hideViews ytd-video-meta-block #metadata-line span.inline-metadata-item:first-of-type:nth-last-of-type(2),
+html.ballast-hideLikes like-button-view-model .ytSpecButtonShapeNextButtonTextContent,
+html.ballast-hideLikes ytd-comments #vote-count-middle,
+html.ballast-hideSubs #owner-sub-count,
+html.ballast-hideSubs ytd-channel-renderer #video-count,
+html.ballast-hideSubs .ballast-count-subs,
+html.ballast-hideSubs .ballast-count-subs + .ytContentMetadataViewModelDelimiter {
+  display: none !important;
+}
+html.ballast-hideLikes like-button-view-model .ytSpecButtonShapeNextIcon {
+  margin-inline-end: 0 !important;
+}
+
+/* The break and daily limit screen */
+#ballast-stop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: #16191a;
+  color: #ececea;
+  font: 16px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+#ballast-stop h1 { margin: 0; font-size: 28px; font-weight: 600; }
+#ballast-stop p { margin: 0; max-width: 420px; color: #a5a6a2; }
+#ballast-stop button {
+  margin-top: 8px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #1d6a7a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#ballast-stop button:disabled { opacity: 0.5; cursor: default; }
+
+#ballast-left {
+  align-self: center;
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 999px;
+  color: var(--yt-spec-text-primary, #888);
+  font: 500 13px/1.3 Roboto, Arial, sans-serif;
+  white-space: nowrap;
+}
