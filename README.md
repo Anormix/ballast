@@ -30,7 +30,7 @@ thumbnails, one for comments) with a single menu.
 
 ## Screenshots
 
-_Screenshot: the menu. Coming soon._
+<p align="center"><img src="docs/img/menu-light.png" alt="The Ballast menu" width="560"></p>
 
 _Screenshot: YouTube before and after. Coming soon._
 
